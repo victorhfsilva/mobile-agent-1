@@ -1,0 +1,26 @@
+# Manifesto de foco — XSS
+#
+# Uso:
+#   pentest-agent https://alvo --focus xss --focus-manifest examples/focus/xss.yaml --no-shell
+
+class: xss
+label: "Cross-site scripting (refletido, armazenado, DOM)"
+
+# XSS não exige prova diferencial; o critério é a reflexão/execução observada.
+differential: false
+require_control: false
+http_only: true
+
+budget:
+  max_tool_calls: 50
+  max_http_requests: 140
+
+must_read:
+  - 02-injecao-web.md
+
+required_tests:
+  reflexao-bruta: "Enviar canário numérico único e confirmar reflexão sem escape"
+  contexto-atributo: "Testar injeção em atributos (onmouseover/onerror/onload)"
+  armazenado: "Gravar o payload em um campo persistente e recuperá-lo em outra sessão"
+  dom: "Identificar sinks DOM (innerHTML, eval) alimentados por fonte controlável"
+  encoding: "Confirmar que a saída NÃO está HTML-encoded antes de reportar"

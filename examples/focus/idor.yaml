@@ -1,0 +1,35 @@
+# Manifesto de foco — IDOR / BOLA
+#
+# Uso:
+#   pentest-agent https://alvo --focus idor --focus-manifest examples/focus/idor.yaml
+#
+# O manifesto transforma a skill de "texto de apoio" em critério de conclusão:
+# a matriz abaixo precisa estar registrada via `record_coverage` antes de um
+# `finish` com status "completed".
+
+class: idor
+label: "IDOR / BOLA / controle de acesso a objetos"
+
+# Prova diferencial: exige controle (linha de base) + teste.
+differential: true
+require_control: true
+
+# A classe é puramente HTTP: o shell pode ser desligado se quiser foco total.
+http_only: true
+
+# Teto de orçamento da classe (nunca aumenta o orçamento do operador).
+budget:
+  max_tool_calls: 60
+  max_http_requests: 160
+
+# Texto completo destas skills entra no prompt (além das que casarem por tag).
+must_read:
+  - 03-controle-de-acesso-e-auth.md
+
+# Matriz de testes obrigatórios. Cada id é registrado com record_coverage.
+required_tests:
+  troca-de-id: "Trocar o identificador do recurso pelo de outro usuário/tenant"
+  dois-usuarios: "Comparar a resposta entre a conta A e a conta B (controle + teste)"
+  recurso-aninhado: "Acessar recurso aninhado de outro tenant (ex.: /orgs/1/users/2)"
+  mass-assignment: "Tentar alterar owner/tenant/role no corpo da requisição"
+  metodos-alternativos: "Repetir o acesso via PUT/PATCH/DELETE quando o GET for negado"

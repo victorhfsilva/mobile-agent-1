@@ -1,0 +1,182 @@
+# =============================================================================
+# pentest-agent — configuração de exemplo (copie para pentest-agent.yaml)
+#
+# Precedência: argumentos de CLI > variáveis PENTEST_AGENT_* > este arquivo >
+# padrões embutidos.
+#
+# Descoberta automática: ./pentest-agent.yaml, ~/.config/pentest-agent/config.yaml,
+# /etc/pentest-agent/config.yaml (ou --config / $PENTEST_AGENT_CONFIG).
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Credenciais do opencode
+# -----------------------------------------------------------------------------
+# "auto" reaproveita as chaves de ~/.config/opencode/opencode.json[c] e
+# ~/.local/share/opencode/auth.json quando o provedor não tiver chave aqui.
+# "off" desliga; um caminho aponta para outro arquivo/diretório do opencode.
+# CLI: --opencode-config CAMINHO | --no-opencode-config
+# Env: PENTEST_AGENT_OPENCODE_CONFIG=off
+#
+# Precedência da chave:
+#   --api-key > providers.<nome>.api_key > api_key global > variável de ambiente > opencode
+opencode_config: auto
+
+# -----------------------------------------------------------------------------
+# Provedor de IA
+# -----------------------------------------------------------------------------
+# openai | anthropic (claude) | verboo | deepseek | openrouter | groq | mistral
+# together | fireworks | xai | perplexity | gemini | cerebras | moonshot | zhipu
+# qwen | cohere | nvidia | ollama | lmstudio | vllm | llamacpp | azure-openai
+# openai-like
+provider: verboo
+
+# Deixe vazio para descobrir o primeiro modelo de chat via GET /models.
+model: ""
+
+# Prefira a variável de ambiente. Se preencher aqui, proteja o arquivo (chmod 600).
+# api_key: "sk-..."
+api_key_env: VERBOO_API_KEY
+
+base_url: https://code.verboo.ai/router/v1
+temperature: 0.2
+max_tokens: 4096
+
+# max_tokens_field: max_completion_tokens   # modelos de raciocínio da OpenAI
+# send_temperature: false                   # quando o modelo não aceita temperatura
+llm_timeout: 240
+max_retries: 4
+verify_tls: true
+
+# Headers extras (ex.: Azure, gateways corporativos).
+# extra_headers:
+#   X-Org-Id: "123"
+
+# Headers HTTP padrão enviados pelo agente em http_request (ex.: sessão de teste).
+# Também disponível na CLI: --header 'Authorization: Bearer ...'
+http_headers:
+  {} # User-Agent: "pentest-agent"
+
+# Provedores adicionais ou sobrescritas pontuais.
+providers:
+  # Gateway interno compatível com OpenAI.
+  lab-gateway:
+    api: openai
+    base_url: https://llm.interno.local/v1
+    api_key_env: LAB_GATEWAY_KEY
+    model: qwen2.5-72b-instruct
+    temperature: 0.1
+
+  # Proxy que fala o protocolo da Anthropic mas autentica por Bearer.
+  claude-proxy:
+    api: anthropic
+    base_url: https://proxy.interno.local/anthropic/v1
+    api_key_env: CLAUDE_PROXY_KEY
+    auth_header: bearer
+    model: claude-sonnet-4-5
+
+  # Azure OpenAI: base_url inclui o deployment.
+  azure-exemplo:
+    api: openai
+    base_url: https://meurecurso.openai.azure.com/openai/deployments/meu-deployment
+    api_key_env: AZURE_OPENAI_API_KEY
+    auth_header: api-key
+    query_params:
+      api-version: "2024-10-21"
+    model: meu-deployment
+
+# -----------------------------------------------------------------------------
+# Conhecimento
+# -----------------------------------------------------------------------------
+# Skills: metodologias, checklists, playbooks (Markdown/TXT/YAML).
+skills_dir: ./examples/skills
+
+# Skills específicas de uma classe de vulnerabilidade (camada separada). As
+# skills de `skills_dir` são o núcleo (recon, validação, relatório); as de
+# `class_dir` são acionadas pelo foco da execução.
+# class_dir: ./examples/skills-classes
+
+# Filtros de seleção (glob/nome/tag). Vazio = inclui tudo.
+# skills_include: [idor]
+# skills_exclude: [recon]
+# skills_tags: [idor, bola]
+
+# Relatórios e writeups anteriores, usados como base de decisão.
+reports_dir: ./examples/writeups
+
+knowledge:
+  max_files: 1000        # limite de documentos indexados
+  max_file_chars: 20000  # truncamento por documento
+  context_chars: 18000   # tamanho máximo do índice no prompt
+  top_k: 5               # resultados por busca
+
+# -----------------------------------------------------------------------------
+# Foco da execução (uma classe de vulnerabilidade por vez)
+# -----------------------------------------------------------------------------
+# Sem foco, o agente considera todas as classes (comportamento antigo).
+# Com foco, o prompt passa a instruir "teste apenas esta classe", o playbook da
+# classe entra no prompt e o orçamento é limitado ao da classe.
+#
+#   pentest-agent https://alvo --focus idor
+#   pentest-agent https://alvo --focus xss --no-shell
+#   pentest-agent https://alvo --focus idor --focus-manifest idor.yaml
+focus: null
+# YAML com required_tests / budget / must_read / require_control da classe.
+# Se omitido, o agente procura ./<classe>.yaml e ./focus/<classe>.yaml.
+focus_manifest: null
+focus_strict: false        # true = erro se o foco não casar com as skills
+focus_disable_shell: false # true = classes http_only desligam o shell
+must_read: true            # injeta o texto completo das skills do foco
+                           # (se o manifesto declara must_read, só essa lista entra)
+# Verificação de evidência: off | downgrade | reject (null = padrão do foco).
+evidence_verification: null
+# Exigir controle + teste em todos os achados (null = herda do foco/classe).
+require_control: null
+enforce_coverage: true     # bloqueia finish com testes obrigatórios em aberto
+validation_pass: false     # passada de revisor cético ao final
+validation_max_findings: 30
+
+# -----------------------------------------------------------------------------
+# Execução
+# -----------------------------------------------------------------------------
+output_dir: ./runs
+max_iterations: 40        # ciclos de raciocínio (chamadas ao LLM)
+max_tool_calls: 120       # total de ferramentas executadas
+max_runtime_minutes: 90
+max_http_requests: 300
+http_timeout: 30
+request_delay: 0.25       # pausa entre requisições HTTP (segundos)
+request_delay_jitter: 0.15
+cmd_timeout: 300          # timeout por comando de shell
+max_tool_output_chars: 12000
+max_context_chars: 150000 # histórico enviado ao modelo (compactação)
+user_agent: "pentest-agent/1.0 (+authorized-security-testing)"
+content_language: pt-BR   # idioma dos textos gerados pelo agente
+
+# -----------------------------------------------------------------------------
+# Escopo e segurança
+# -----------------------------------------------------------------------------
+# Hosts extras autorizados (aceita *.dominio). O alvo já entra automaticamente.
+allowed_hosts: []
+# - api.parceiro.com
+# - "*.staging.exemplo.com"
+
+allow_out_of_scope: false     # NÃO recomendado: desliga a barreira de escopo
+allow_metadata_access: false  # endpoints de metadados de nuvem (SSRF)
+shell_enabled: true           # ferramenta de shell (nmap, nuclei, ffuf...)
+allow_destructive: false      # comandos que afetam o host do operador
+# Variáveis de ambiente repassadas ao shell (as demais com cara de segredo são
+# removidas automaticamente).
+shell_env_allowlist: []
+# - MEU_TOKEN_DE_TESTE
+
+# Restringir ferramentas (vazio = todas as habilitadas).
+allowed_tools: []
+denied_tools: []
+# - shell
+
+# -----------------------------------------------------------------------------
+# Interface
+# -----------------------------------------------------------------------------
+confirm_authorization: true   # exige confirmação/--yes
+non_interactive: false        # true = nunca perguntar (exige --yes)
+log_level: INFO

@@ -1,0 +1,10 @@
+id,severity,confidence,title,endpoint,method,cwe,cve,cvss,description,evidence,reproduction,impact,remediation
+F-001,high,high,Endpoint /user expõe dados de usuário sem autenticação,http://127.0.0.1:33197/user,GET,CWE-306,,,O endpoint GET /user devolve os dados do usuário (incluindo e-mail) sem exigir sessão ou token. Qualquer requisição anônima recebe HTTP 200 com o objeto completo.,"GET http://127.0.0.1:33197/user HTTP/1.1
+Host: 127.0.0.1
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{""id"": 1, ""email"": ""vazou@exemplo.com"", ""role"": ""user""}","1. Faça uma requisição anônima: curl -i http://127.0.0.1:33197/user
+2. Observe o status 200 e o corpo com e-mail e papel do usuário.
+3. Repita sem cookies: o resultado é idêntico.","Exposição de dados pessoais de usuários sem autenticação, permitindo enumeração e coleta em massa.","Exigir autenticação no endpoint e derivar o usuário do token de sessão, nunca de um identificador previsível na URL."
