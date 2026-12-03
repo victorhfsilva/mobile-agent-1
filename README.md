@@ -30,6 +30,9 @@ entrega um relatório com evidências.
   llama.cpp, Azure OpenAI e qualquer endpoint `openai-like`.
 - **Skills e writeups**: pastas opcionais (núcleo, classes e writeups), por CLI
   ou configuração, com índice + busca sob demanda (sem despejar tudo no prompt).
+- **Pasta de trabalho persistente**: `--workspace-dir` é entrada e saída —
+  recupera o contexto da aplicação (relatórios, achados e saídas de ferramentas
+  como nmap/nuclei/ffuf) e complementa os achados anteriores sem apagá-los.
 - **Foco por classe**: `--focus idor` testa uma classe por vez, injeta o
   playbook, limita o orçamento e exige a matriz de testes do manifesto.
 - **Controle de escopo**: bloqueia hosts fora do alvo, valida cada
@@ -237,15 +240,17 @@ pentest-agent config show          # configuração resolvida (segredos mascarad
 pentest-agent config path          # qual arquivo seria usado
 ```
 
-As duas pastas de conhecimento podem vir da CLI **ou** do arquivo:
+As pastas de conhecimento e a pasta de trabalho podem vir da CLI **ou** do arquivo:
 
 ```yaml
 skills_dir: ./skills
 reports_dir: ./writeups
+workspace_dir: ./engajamentos/app-exemplo   # opcional (entrada + saída)
 ```
 
 ```bash
 pentest-agent https://alvo --skills-dir ./skills --reports-dir ./writeups
+pentest-agent https://alvo --workspace-dir ./engajamentos/app-exemplo
 ```
 
 Variáveis de ambiente mais usadas:
@@ -259,6 +264,7 @@ Variáveis de ambiente mais usadas:
 | `PENTEST_AGENT_SKILLS_DIR` | pasta de skills |
 | `PENTEST_AGENT_CLASS_DIR` | pasta de skills por classe |
 | `PENTEST_AGENT_REPORTS_DIR` | pasta de writeups |
+| `PENTEST_AGENT_WORKSPACE_DIR` | pasta persistente do engajamento (entrada + saída) |
 | `PENTEST_AGENT_OPENCODE_CONFIG` | `auto`/`off`/caminho das credenciais do opencode |
 | `PENTEST_AGENT_FOCUS` | classe do foco (`idor`, `xss`, …) |
 | `PENTEST_AGENT_FOCUS_MANIFEST` | manifesto de foco (YAML) |
@@ -298,18 +304,56 @@ http_headers:
 Também é possível descrever credenciais e contas no `--objective` ou em um
 arquivo de instruções (`--instructions-file`). O agente decide quando usá-las.
 
-## Skills e writeups
+## Skills, writeups e pasta de trabalho
 
-Duas pastas alimentam o contexto:
+Três fontes alimentam o contexto:
 
 | Pasta | Conteúdo | Uso |
 | --- | --- | --- |
 | `--skills-dir` | metodologias, checklists, playbooks (núcleo) | “como testar” |
 | `--class-dir` | skills específicas de uma classe de vulnerabilidade | “como testar esta classe” |
 | `--reports-dir` | relatórios e writeups anteriores | “o que já vimos” |
+| `--workspace-dir` | pasta persistente do engajamento (entrada + saída) | “contexto desta aplicação” |
 
-Formatos: `.md`, `.markdown`, `.txt`, `.yaml`, `.yml`, `.json`. O frontmatter é
-opcional, mas ajuda o ranking **e a seleção por foco**:
+### Pasta de trabalho persistente (`--workspace-dir`)
+
+`--workspace-dir PASTA` (alias `--context-dir`) transforma uma pasta em espaço
+de **entrada e saída** do engajamento:
+
+- **Entrada**: antes de cada execução a pasta é indexada como contexto da
+  aplicação — relatórios, `findings.json`, cobertura, notas e artefatos do
+  operador. Esses documentos aparecem como `[context]` no índice e são sempre
+  carregados, independentemente de `--skills-include/exclude/tags`.
+  Também entram as **saídas brutas de ferramentas** deixadas na pasta (`.xml`
+  do nmap, `.jsonl` do nuclei/httpx, `.csv` do ffuf, `.har`/`.http` do Burp,
+  `.html`, `.log`, `.txt`, …), que ficam pesquisáveis para as execuções
+  seguintes. Binários (imagens, executáveis) são ignorados.
+- **Saída**: os resultados são gravados na própria pasta (`report.md`,
+  `findings.json`, `findings.csv`, `coverage.json`, `transcript.jsonl`,
+  `run.json`, `agent.log`, `system_prompt.md`).
+- **Cumulativa**: os achados de execuções anteriores são carregados e
+  complementados, nunca apagados. Um achado repetido (mesmo título) tem a
+  evidência anexada em vez de duplicar; o relatório final soma o histórico.
+  Cada execução também é registrada em `runs.jsonl` (append-only).
+
+```bash
+pentest-agent https://app.exemplo.com --workspace-dir ./engajamentos/app-exemplo
+```
+
+```yaml
+workspace_dir: ./engajamentos/app-exemplo   # null = desligado
+```
+
+Formatos indexados:
+
+- **Skills/writeups**: `.md`, `.markdown`, `.txt`, `.yaml`, `.yml`, `.json`.
+- **Pasta de trabalho**: os mesmos formatos **mais** as saídas brutas de
+  ferramentas — `.jsonl`, `.ndjson`, `.xml`, `.csv`, `.tsv`, `.log`, `.html`,
+  `.htm`, `.har`, `.http`, `.conf`, `.ini`, `.sql`. Binários (imagens,
+  executáveis) são ignorados e arquivos enormes são lidos só até
+  `knowledge.max_file_chars`.
+
+O frontmatter é opcional, mas ajuda o ranking **e a seleção por foco**:
 
 ```markdown
 ---
@@ -443,7 +487,7 @@ Cuidados do operador:
 
 ## Saída
 
-Cada execução cria `runs/<data>-<host>/`:
+Por padrão cada execução cria `runs/<data>-<host>/`:
 
 ```
 runs/20261116-153000-app.exemplo.com/
@@ -457,6 +501,13 @@ runs/20261116-153000-app.exemplo.com/
 ├── run.json           # metadados, escopo, configuração (segredos mascarados)
 └── system_prompt.md   # prompt de sistema usado
 ```
+
+Com `--workspace-dir PASTA`, os mesmos arquivos são gravados diretamente na
+pasta do engajamento, que também é lida antes da execução. Nesse modo:
+
+- os achados anteriores são carregados e **complementados** (nada é apagado);
+- `runs.jsonl` acumula um registro append-only de cada execução;
+- `report.md`/`findings.json` passam a refletir o histórico completo do alvo.
 
 O relatório traz sumário executivo, escopo, achados (tabela + detalhamento com
 evidência, reprodução, impacto e remediação), atividade da execução,
@@ -485,6 +536,7 @@ Opções principais do `run`:
 | `--opencode-config`, `--no-opencode-config` | reaproveitar (ou não) credenciais do opencode |
 | `--config`, `-c` | arquivo YAML |
 | `--skills-dir`, `--reports-dir` | pastas de conhecimento |
+| `--workspace-dir`, `--context-dir` | pasta persistente do engajamento (entrada + saída cumulativa) |
 | `--class-dir` | skills específicas da classe de vulnerabilidade |
 | `--skills-include`, `--skills-exclude`, `--skills-tags` | seleção de skills (repetível) |
 | `--focus`, `--vuln-class` | classe a testar (ex.: `idor`, `xss`, `sqli`) |
