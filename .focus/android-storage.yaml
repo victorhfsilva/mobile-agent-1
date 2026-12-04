@@ -1,0 +1,17 @@
+# Manifesto de foco — armazenamento, criptografia e Keystore
+class: android-storage
+label: "Android — armazenamento de dados, criptografia e Keystore"
+differential: false
+require_control: false
+http_only: false
+must_read:
+  - references/data-storage-auditing.md
+  - references/android-keystore2-testing.md
+  - references/secure-storage-migration.md
+  - references/androidx-security-migration.md
+required_tests:
+  prefs_db: "Inspecionar SharedPreferences, SQLite e arquivos do sandbox."
+  backup: "Verificar allowBackup/fullBackupContent e extração via adb backup."
+  crypto: "Avaliar algoritmos, modos, IVs, chaves hardcoded e uso de Keystore."
+  keystore: "Testar Keystore2/StrongBox e proteção de chaves biométricas."
+  logs: "Buscar dados sensíveis em logs, cache e memória."

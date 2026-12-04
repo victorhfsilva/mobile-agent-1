@@ -1,0 +1,17 @@
+# Manifesto de foco — código nativo, JNI e exploração
+class: android-native
+label: "Android — código nativo, JNI, memória e exploração"
+differential: false
+require_control: false
+http_only: false
+must_read:
+  - references/native-analysis.md
+  - references/native-code-analysis.md
+  - references/heap-exploitation.md
+  - references/android-binder-cve-2023-20938.md
+required_tests:
+  libs: "Inventariar .so, arquitetura e superfície JNI exposta."
+  jni: "Traçar fluxo Java→JNI e validar validação de entrada."
+  memory: "Avaliar corrupção de memória/uso de APIs inseguras."
+  hardening: "Checar NX/PIE/RELRO/canário/stack protector."
+  cve: "Correlacionar CVEs de Binder/kernel com a versão Android alvo (se em escopo)."

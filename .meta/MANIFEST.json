@@ -1,0 +1,1575 @@
+{
+  "source": "https://github.com/DragonJAR/Android-Pentesting-Skill",
+  "version": "1.9.0",
+  "license": "Apache-2.0",
+  "author": "DragonJAR SAS",
+  "adapted_by": "adapt_skills.py (frontmatter achatado title/name/description/tags/kind)",
+  "root": "mobile/android",
+  "counts": {
+    "markdown_documents": 100,
+    "skills": 1,
+    "references": 88,
+    "resources_md": 7,
+    "documentation": 4
+  },
+  "documents": [
+    {
+      "path": "CONTRIBUTING.md",
+      "kind": "documentation",
+      "title": "Contributing to Android APK Security Audit Skill",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "contributing"
+      ],
+      "bytes": 9590
+    },
+    {
+      "path": "README.es.md",
+      "kind": "documentation",
+      "title": "Android Pentesting Skill",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "readme"
+      ],
+      "bytes": 24360
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "title": "Android Pentesting Skill",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "readme"
+      ],
+      "bytes": 23375
+    },
+    {
+      "path": "SKILL.md",
+      "kind": "skill",
+      "title": "Android APK Security Audit",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "apk-audit",
+        "static-analysis",
+        "dynamic-analysis",
+        "frida",
+        "objection",
+        "security-pentest",
+        "cvss-scoring",
+        "reverse-engineering",
+        "ai-powered",
+        "ai-analysis",
+        "skill"
+      ],
+      "bytes": 47949
+    },
+    {
+      "path": "assets/frida-scripts/README.md",
+      "kind": "resource",
+      "title": "Frida Scripts for Android APK Audit",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "readme",
+        "asset"
+      ],
+      "bytes": 17093
+    },
+    {
+      "path": "benchmarks/README.md",
+      "kind": "documentation",
+      "title": "Skill Benchmark — Canary APKs and Scorecard",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "readme",
+        "benchmark"
+      ],
+      "bytes": 4380
+    },
+    {
+      "path": "references/adb-backup-enterprise.md",
+      "kind": "reference",
+      "title": "ADB Backup y Superficie Enterprise / Work Profile",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "adb",
+        "backup",
+        "enterprise",
+        "reference"
+      ],
+      "bytes": 14846
+    },
+    {
+      "path": "references/advanced-dynamic-techniques.md",
+      "kind": "reference",
+      "title": "Técnicas Dinámicas Avanzadas para Pentesting Android",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "advanced",
+        "dynamic",
+        "techniques",
+        "reference"
+      ],
+      "bytes": 20978
+    },
+    {
+      "path": "references/ai-pentesting-guide.md",
+      "kind": "reference",
+      "title": "AI-Powered Android Pentesting Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "pentesting",
+        "reference"
+      ],
+      "bytes": 10293
+    },
+    {
+      "path": "references/ai-prompts/exploit-generator.md",
+      "kind": "reference",
+      "title": "Exploit Generator Prompt Template",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "exploit",
+        "generator",
+        "reference"
+      ],
+      "bytes": 9887
+    },
+    {
+      "path": "references/ai-prompts/java-security-analyzer.md",
+      "kind": "reference",
+      "title": "Java/Kotlin Security Analyzer Prompt Template",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "java",
+        "security",
+        "analyzer",
+        "reference"
+      ],
+      "bytes": 7807
+    },
+    {
+      "path": "references/ai-prompts/native-binary-analyzer.md",
+      "kind": "reference",
+      "title": "Native Binary Analyzer Prompt Template",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "native",
+        "binary",
+        "analyzer",
+        "reference"
+      ],
+      "bytes": 8088
+    },
+    {
+      "path": "references/ai-prompts/report-enhancer.md",
+      "kind": "reference",
+      "title": "Report Enhancer Prompt Template",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "report",
+        "enhancer",
+        "reference"
+      ],
+      "bytes": 12530
+    },
+    {
+      "path": "references/android-14-15-security-changes.md",
+      "kind": "reference",
+      "title": "Android 14 & 15 Security Changes - Pentesting Reference",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "security",
+        "changes",
+        "reference"
+      ],
+      "bytes": 45777
+    },
+    {
+      "path": "references/android-15-security-guide.md",
+      "kind": "reference",
+      "title": "Android 15/16 Security Testing Skill",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "security",
+        "reference"
+      ],
+      "bytes": 18113
+    },
+    {
+      "path": "references/android-16-security-guide.md",
+      "kind": "reference",
+      "title": "Android 16 (API 36) Security Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "security",
+        "reference"
+      ],
+      "bytes": 18085
+    },
+    {
+      "path": "references/android-anti-frida-countermeasures.md",
+      "kind": "reference",
+      "title": "Android Anti-Frida Countermeasures",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "anti",
+        "frida",
+        "countermeasures",
+        "reference",
+        "dynamic-analysis"
+      ],
+      "bytes": 17439
+    },
+    {
+      "path": "references/android-binder-cve-2023-20938.md",
+      "kind": "reference",
+      "title": "Android Binder CVE-2023-20938: Kernel UAF Exploitation",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "binder",
+        "cve",
+        "reference"
+      ],
+      "bytes": 8817
+    },
+    {
+      "path": "references/android-keystore2-testing.md",
+      "kind": "reference",
+      "title": "Android Keystore2 Testing - Referencias Oficiales",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "keystore2",
+        "testing",
+        "reference"
+      ],
+      "bytes": 22507
+    },
+    {
+      "path": "references/android-manifest-checklist.md",
+      "kind": "reference",
+      "title": "Android Manifest Security Checklist",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "manifest",
+        "checklist",
+        "reference"
+      ],
+      "bytes": 17680
+    },
+    {
+      "path": "references/android-version-security.md",
+      "kind": "reference",
+      "title": "Android 12-15 Security Changes",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "version",
+        "security",
+        "reference"
+      ],
+      "bytes": 28714
+    },
+    {
+      "path": "references/androidx-security-migration.md",
+      "kind": "reference",
+      "title": "AndroidX Security Migration: EncryptedSharedPreferences to Modern Alternatives",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "androidx",
+        "security",
+        "migration",
+        "reference"
+      ],
+      "bytes": 37962
+    },
+    {
+      "path": "references/apk-modification-guide.md",
+      "kind": "reference",
+      "title": "APK Modification / Repackaging Workflow",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "modification",
+        "reference"
+      ],
+      "bytes": 4839
+    },
+    {
+      "path": "references/app-version-diffing.md",
+      "kind": "reference",
+      "title": "App Version Diffing (N-day Hunting)",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "app",
+        "version",
+        "diffing",
+        "reference"
+      ],
+      "bytes": 11069
+    },
+    {
+      "path": "references/attack-patterns.md",
+      "kind": "reference",
+      "title": "Android Attack Patterns Reference",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "attack",
+        "patterns",
+        "reference"
+      ],
+      "bytes": 35670
+    },
+    {
+      "path": "references/audit-modes.md",
+      "kind": "reference",
+      "title": "Audit Modes and Feature Flags",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "audit",
+        "modes",
+        "reference"
+      ],
+      "bytes": 3954
+    },
+    {
+      "path": "references/automation-scripts.md",
+      "kind": "reference",
+      "title": "Automation Scripts for Android Pentesting",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "automation",
+        "scripts",
+        "reference"
+      ],
+      "bytes": 45341
+    },
+    {
+      "path": "references/biometric-testing-comprehensive.md",
+      "kind": "reference",
+      "title": "Biometric Authentication Testing - Comprehensive Reference",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "biometric",
+        "testing",
+        "comprehensive",
+        "reference"
+      ],
+      "bytes": 23416
+    },
+    {
+      "path": "references/burp-mobsf-integration-guide.md",
+      "kind": "reference",
+      "title": "Burp Suite + MobSF Integration",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "burp-suite",
+        "mobsfsync",
+        "json-export",
+        "sarif-format",
+        "unified-report",
+        "automation",
+        "api-integration",
+        "burp",
+        "mobsf",
+        "integration",
+        "reference"
+      ],
+      "bytes": 10529
+    },
+    {
+      "path": "references/cheat-sheet-commands.md",
+      "kind": "reference",
+      "title": "Android Pentesting Command Cheat Sheet",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "cheat",
+        "sheet",
+        "commands",
+        "reference"
+      ],
+      "bytes": 10585
+    },
+    {
+      "path": "references/cheat-sheet-frida-scripts.md",
+      "kind": "reference",
+      "title": "Frida Scripts Cheat Sheet",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "cheat",
+        "sheet",
+        "frida",
+        "scripts",
+        "reference",
+        "dynamic-analysis"
+      ],
+      "bytes": 10739
+    },
+    {
+      "path": "references/ci-cd-integration.md",
+      "kind": "reference",
+      "title": "CI/CD Integration for Android APK Security Testing",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "integration",
+        "reference"
+      ],
+      "bytes": 23282
+    },
+    {
+      "path": "references/cross-platform-testing-setup.md",
+      "kind": "reference",
+      "title": "Cross-Platform APK Testing Setup Guide (Linux, macOS, Windows, WSL2)",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "cross",
+        "platform",
+        "testing",
+        "setup",
+        "reference"
+      ],
+      "bytes": 12843
+    },
+    {
+      "path": "references/cvss-calculator.md",
+      "kind": "reference",
+      "title": "CVSS 4.0 Calculator Quick Reference",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "cvss",
+        "calculator",
+        "reference"
+      ],
+      "bytes": 11295
+    },
+    {
+      "path": "references/cvss-scoring-guide.md",
+      "kind": "reference",
+      "title": "CVSS 4.0 Scoring Guide for Android/Mobile Vulnerabilities",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "cvss",
+        "scoring",
+        "reference"
+      ],
+      "bytes": 27264
+    },
+    {
+      "path": "references/data-storage-auditing.md",
+      "kind": "reference",
+      "title": "Data Storage Auditing (MASVS-STORAGE / M2-2024)",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "data",
+        "storage",
+        "auditing",
+        "reference"
+      ],
+      "bytes": 3488
+    },
+    {
+      "path": "references/deep-link-exploitation.md",
+      "kind": "reference",
+      "title": "Deep Link Exploitation - Android Security Testing Reference",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "deep",
+        "link",
+        "exploitation",
+        "reference"
+      ],
+      "bytes": 19810
+    },
+    {
+      "path": "references/dependency-analysis.md",
+      "kind": "reference",
+      "title": "Dependency Analysis for Android APK Security Auditing",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "dependency",
+        "analysis",
+        "reference"
+      ],
+      "bytes": 25847
+    },
+    {
+      "path": "references/dotnet-maui-security.md",
+      "kind": "reference",
+      "title": ".NET MAUI / Xamarin Security Audit Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "dotnet",
+        "maui",
+        "security",
+        "reference"
+      ],
+      "bytes": 14928
+    },
+    {
+      "path": "references/drozer-ipc-playbook.md",
+      "kind": "reference",
+      "title": "Playbook de IPC con drozer",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "drozer",
+        "ipc",
+        "playbook",
+        "reference"
+      ],
+      "bytes": 13358
+    },
+    {
+      "path": "references/dynamic-analysis-setup.md",
+      "kind": "reference",
+      "title": "Android Dynamic Analysis Setup",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "dynamic",
+        "analysis",
+        "setup",
+        "reference"
+      ],
+      "bytes": 28007
+    },
+    {
+      "path": "references/environment-setup.md",
+      "kind": "reference",
+      "title": "Environment Setup & Toolchain",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "environment",
+        "setup",
+        "reference"
+      ],
+      "bytes": 2379
+    },
+    {
+      "path": "references/exploitation-decisions.md",
+      "kind": "reference",
+      "title": "Exploitation Decision Tree for Android Pentesting",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "exploitation",
+        "decisions",
+        "reference"
+      ],
+      "bytes": 26765
+    },
+    {
+      "path": "references/exploitation-guide.md",
+      "kind": "reference",
+      "title": "Exploitation Reference Guide for Android Pentesting",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "exploitation",
+        "reference"
+      ],
+      "bytes": 18902
+    },
+    {
+      "path": "references/finding-quality-triage.md",
+      "kind": "reference",
+      "title": "Finding Quality / Triage Rules and Common Findings Contract",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "finding",
+        "quality",
+        "triage",
+        "reference"
+      ],
+      "bytes": 27365
+    },
+    {
+      "path": "references/finding-template-cards.md",
+      "kind": "reference",
+      "title": "Finding Template Cards",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "finding",
+        "template",
+        "cards",
+        "reference"
+      ],
+      "bytes": 13435
+    },
+    {
+      "path": "references/firebase-security.md",
+      "kind": "reference",
+      "title": "Firebase Misconfiguration Testing Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "firebase",
+        "security",
+        "reference"
+      ],
+      "bytes": 27009
+    },
+    {
+      "path": "references/flutter-blutter-analysis.md",
+      "kind": "reference",
+      "title": "Flutter Blutter Analysis — Validated Reference",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "flutter",
+        "blutter",
+        "analysis",
+        "reference"
+      ],
+      "bytes": 13375
+    },
+    {
+      "path": "references/flutter-security.md",
+      "kind": "reference",
+      "title": "Flutter Application Security Analysis Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "flutter",
+        "security",
+        "reference"
+      ],
+      "bytes": 22015
+    },
+    {
+      "path": "references/frida-advanced-patterns.md",
+      "kind": "reference",
+      "title": "Frida Advanced Patterns - Capítulo 9 de 'The Frida Handbook'",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "frida",
+        "advanced",
+        "patterns",
+        "reference",
+        "dynamic-analysis"
+      ],
+      "bytes": 18340
+    },
+    {
+      "path": "references/frida-scripts-index.md",
+      "kind": "reference",
+      "title": "Frida Scripts Index",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "frida",
+        "scripts",
+        "index",
+        "reference",
+        "dynamic-analysis"
+      ],
+      "bytes": 9334
+    },
+    {
+      "path": "references/frida-version-matching-guide.md",
+      "kind": "reference",
+      "title": "Frida Version Matching & Protocol Compatibility Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "frida",
+        "version",
+        "matching",
+        "reference",
+        "dynamic-analysis"
+      ],
+      "bytes": 11745
+    },
+    {
+      "path": "references/fuzzing-guide.md",
+      "kind": "reference",
+      "title": "Fuzzing Guide for Android Applications",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "fuzzing",
+        "reference"
+      ],
+      "bytes": 18449
+    },
+    {
+      "path": "references/heap-exploitation.md",
+      "kind": "reference",
+      "title": "Heap Exploitation Reference for Android",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "heap",
+        "exploitation",
+        "reference"
+      ],
+      "bytes": 29534
+    },
+    {
+      "path": "references/hybrid-webview-frameworks.md",
+      "kind": "reference",
+      "title": "Hybrid WebView Frameworks Analysis",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "hybrid",
+        "webview",
+        "frameworks",
+        "reference"
+      ],
+      "bytes": 13649
+    },
+    {
+      "path": "references/intent-injection.md",
+      "kind": "reference",
+      "title": "Intent Injection & Nested Intent Redirection",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "intent",
+        "injection",
+        "reference"
+      ],
+      "bytes": 13977
+    },
+    {
+      "path": "references/jetpack-compose-security-deep-dive.md",
+      "kind": "reference",
+      "title": "Jetpack Compose Security Deep Dive",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "jetpack",
+        "compose",
+        "security",
+        "deep",
+        "dive",
+        "reference"
+      ],
+      "bytes": 30821
+    },
+    {
+      "path": "references/kotlin-async-security.md",
+      "kind": "reference",
+      "title": "Kotlin Async Security Patterns",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "kotlin",
+        "async",
+        "security",
+        "reference"
+      ],
+      "bytes": 16587
+    },
+    {
+      "path": "references/kotlin-compose-security.md",
+      "kind": "reference",
+      "title": "Kotlin Jetpack Compose Security",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "kotlin",
+        "compose",
+        "security",
+        "reference"
+      ],
+      "bytes": 16963
+    },
+    {
+      "path": "references/kotlin-multiplatform-security.md",
+      "kind": "reference",
+      "title": "Kotlin Multiplatform (KMP) Security Analysis",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "kotlin",
+        "multiplatform",
+        "security",
+        "reference"
+      ],
+      "bytes": 7149
+    },
+    {
+      "path": "references/kotlin-patterns.md",
+      "kind": "reference",
+      "title": "Kotlin Security Patterns Reference for Android APK Auditing",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "kotlin",
+        "patterns",
+        "reference"
+      ],
+      "bytes": 10481
+    },
+    {
+      "path": "references/malware-analysis.md",
+      "kind": "reference",
+      "title": "Android Malware Analysis Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "malware",
+        "analysis",
+        "reference"
+      ],
+      "bytes": 19244
+    },
+    {
+      "path": "references/mastg-best-practices.md",
+      "kind": "reference",
+      "title": "OWASP MASTG Best Practices for Android",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "mastg",
+        "best",
+        "practices",
+        "reference"
+      ],
+      "bytes": 21688
+    },
+    {
+      "path": "references/mastg-privacy-testing.md",
+      "kind": "reference",
+      "title": "Android Privacy Testing Reference",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "mastg",
+        "privacy",
+        "testing",
+        "reference"
+      ],
+      "bytes": 18327
+    },
+    {
+      "path": "references/mastg-quick-reference.md",
+      "kind": "reference",
+      "title": "OWASP MASTG/MASVS Quick Reference",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "mastg",
+        "quick",
+        "reference"
+      ],
+      "bytes": 9139
+    },
+    {
+      "path": "references/masvs-scoring-model.md",
+      "kind": "reference",
+      "title": "MASVS Scoring Model",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "masvs",
+        "scoring",
+        "model",
+        "reference"
+      ],
+      "bytes": 3837
+    },
+    {
+      "path": "references/mobsf-integration.md",
+      "kind": "reference",
+      "title": "MobSF Integration Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "mobsf",
+        "integration",
+        "reference"
+      ],
+      "bytes": 16336
+    },
+    {
+      "path": "references/modern-android-coverage.md",
+      "kind": "reference",
+      "title": "Modern Android Security Coverage Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "modern",
+        "coverage",
+        "reference"
+      ],
+      "bytes": 5949
+    },
+    {
+      "path": "references/native-analysis.md",
+      "kind": "reference",
+      "title": "Native Library Analysis Reference for Android APK Security Auditing",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "native",
+        "analysis",
+        "reference"
+      ],
+      "bytes": 9610
+    },
+    {
+      "path": "references/native-code-analysis.md",
+      "kind": "reference",
+      "title": "Native Code Analysis (JNI/C++)",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "native",
+        "code",
+        "analysis",
+        "reference"
+      ],
+      "bytes": 13756
+    },
+    {
+      "path": "references/opencode-tooling.md",
+      "kind": "reference",
+      "title": "OpenCode Tooling Reference for Android APK Audit",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "opencode",
+        "tooling",
+        "reference"
+      ],
+      "bytes": 24667
+    },
+    {
+      "path": "references/osint-apk-recon.md",
+      "kind": "reference",
+      "title": "APK OSINT Reconnaissance Workflow",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "osint",
+        "recon",
+        "reference"
+      ],
+      "bytes": 6722
+    },
+    {
+      "path": "references/packer-modern-unpacking.md",
+      "kind": "reference",
+      "title": "Android Modern Packers - Unpacking Techniques",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "packer",
+        "modern",
+        "unpacking",
+        "reference"
+      ],
+      "bytes": 38671
+    },
+    {
+      "path": "references/packing-unpacking.md",
+      "kind": "reference",
+      "title": "Android APK Packing and Unpacking",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "packing",
+        "unpacking",
+        "reference"
+      ],
+      "bytes": 38084
+    },
+    {
+      "path": "references/passkey-fido2-security.md",
+      "kind": "reference",
+      "title": "Passkeys & FIDO2/WebAuthn Security Testing on Android",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "passkey",
+        "fido2",
+        "security",
+        "reference"
+      ],
+      "bytes": 28832
+    },
+    {
+      "path": "references/pendingintent-security.md",
+      "kind": "reference",
+      "title": "PendingIntent Security Testing Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "pendingintent",
+        "security",
+        "reference"
+      ],
+      "bytes": 23318
+    },
+    {
+      "path": "references/play-integrity-api-testing.md",
+      "kind": "reference",
+      "title": "Play Integrity API Testing Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "play",
+        "integrity",
+        "api",
+        "testing",
+        "reference"
+      ],
+      "bytes": 93988
+    },
+    {
+      "path": "references/project-manifest.md",
+      "kind": "reference",
+      "title": "Project Manifest",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "project",
+        "manifest",
+        "reference"
+      ],
+      "bytes": 18096
+    },
+    {
+      "path": "references/quick-commands.md",
+      "kind": "reference",
+      "title": "Quick Reference Commands",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "quick",
+        "commands",
+        "reference"
+      ],
+      "bytes": 6170
+    },
+    {
+      "path": "references/quick-start-guide.md",
+      "kind": "reference",
+      "title": "Android Pentesting Quick Start Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "quick",
+        "start",
+        "reference"
+      ],
+      "bytes": 8866
+    },
+    {
+      "path": "references/rasp-bypass-workflow.md",
+      "kind": "reference",
+      "title": "RASP Bypass Workflow",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "rasp",
+        "bypass",
+        "workflow",
+        "reference"
+      ],
+      "bytes": 3152
+    },
+    {
+      "path": "references/rasp-bypass.md",
+      "kind": "reference",
+      "title": "RASP (Runtime Application Self-Protection) Bypass",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "rasp",
+        "bypass",
+        "reference"
+      ],
+      "bytes": 23132
+    },
+    {
+      "path": "references/react-native-hermes-analysis.md",
+      "kind": "reference",
+      "title": "React Native + Hermes APK Analysis & Modification",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "react",
+        "native",
+        "hermes",
+        "analysis",
+        "reference"
+      ],
+      "bytes": 22218
+    },
+    {
+      "path": "references/react-native-new-arch.md",
+      "kind": "reference",
+      "title": "React Native New Architecture - Referencias Verificadas",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "react",
+        "native",
+        "new",
+        "arch",
+        "reference"
+      ],
+      "bytes": 21229
+    },
+    {
+      "path": "references/react-native-security.md",
+      "kind": "reference",
+      "title": "React Native Application Security Analysis Guide",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "react",
+        "native",
+        "security",
+        "reference"
+      ],
+      "bytes": 20724
+    },
+    {
+      "path": "references/real-world-android-vulnerabilities.md",
+      "kind": "reference",
+      "title": "Real-World Android Vulnerabilities from Bug Bounty Programs",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "deep-link",
+        "broadcast",
+        "content-provider",
+        "webview",
+        "oauth",
+        "real-world",
+        "real",
+        "world",
+        "vulnerabilities",
+        "reference"
+      ],
+      "bytes": 14280
+    },
+    {
+      "path": "references/reporting-templates.md",
+      "kind": "reference",
+      "title": "Android APK Audit - Professional Reporting Templates",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "reporting",
+        "templates",
+        "reference"
+      ],
+      "bytes": 23462
+    },
+    {
+      "path": "references/risk-score-model.md",
+      "kind": "reference",
+      "title": "Executive Risk Score Model",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "risk",
+        "score",
+        "model",
+        "reference"
+      ],
+      "bytes": 3398
+    },
+    {
+      "path": "references/secure-storage-migration.md",
+      "kind": "reference",
+      "title": "Secure Storage Migration Guide Templates",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "secure",
+        "storage",
+        "migration",
+        "reference"
+      ],
+      "bytes": 20652
+    },
+    {
+      "path": "references/skill-gap-analysis.md",
+      "kind": "reference",
+      "title": "Análisis de cobertura de la skill vs metodología externa (2026-09-23)",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "skill",
+        "gap",
+        "analysis",
+        "reference"
+      ],
+      "bytes": 9838
+    },
+    {
+      "path": "references/static-analysis-patterns.md",
+      "kind": "reference",
+      "title": "Android Static Analysis Patterns",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "static",
+        "analysis",
+        "patterns",
+        "reference",
+        "static-analysis"
+      ],
+      "bytes": 23117
+    },
+    {
+      "path": "references/supply-chain-security.md",
+      "kind": "reference",
+      "title": "Supply Chain Security for Android Applications",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "supply",
+        "chain",
+        "security",
+        "reference"
+      ],
+      "bytes": 18112
+    },
+    {
+      "path": "references/tool-installation.md",
+      "kind": "reference",
+      "title": "Tool Installation Guide for Android APK Audit",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "tool",
+        "installation",
+        "reference"
+      ],
+      "bytes": 28455
+    },
+    {
+      "path": "references/workflow-diagram.md",
+      "kind": "reference",
+      "title": "Android Pentesting Workflow Diagrams",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "workflow",
+        "diagram",
+        "reference"
+      ],
+      "bytes": 14074
+    },
+    {
+      "path": "scripts/00-ingestion/README.md",
+      "kind": "resource",
+      "title": "00-ingestion — Optional Gmail APK Fetcher",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "readme",
+        "script"
+      ],
+      "bytes": 2666
+    },
+    {
+      "path": "scripts/01-cross-platform/CLAUDE.md",
+      "kind": "resource",
+      "title": "Recent Activity",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "claude",
+        "script"
+      ],
+      "bytes": 682
+    },
+    {
+      "path": "scripts/02-rasp/CLAUDE.md",
+      "kind": "resource",
+      "title": "Recent Activity",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "claude",
+        "script"
+      ],
+      "bytes": 509
+    },
+    {
+      "path": "scripts/02-rasp/README.md",
+      "kind": "resource",
+      "title": "Runtime Defense Analyzer (RDA)",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "readme",
+        "script"
+      ],
+      "bytes": 5684
+    },
+    {
+      "path": "scripts/05-scoring/README.md",
+      "kind": "resource",
+      "title": "MASVS Scoring",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "readme",
+        "script"
+      ],
+      "bytes": 2704
+    },
+    {
+      "path": "scripts/06-setup/CLAUDE.md",
+      "kind": "resource",
+      "title": "Recent Activity",
+      "tags": [
+        "android",
+        "apk",
+        "mobile",
+        "mobile-security",
+        "claude",
+        "script"
+      ],
+      "bytes": 663
+    }
+  ]
+}

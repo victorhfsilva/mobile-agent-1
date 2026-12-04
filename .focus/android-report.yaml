@@ -1,0 +1,18 @@
+# Manifesto de foco — scoring e relatório Android
+class: android-report
+label: "Android — CVSS 4.0, MASVS e relatório"
+differential: false
+require_control: false
+http_only: false
+must_read:
+  - references/cvss-scoring-guide.md
+  - references/masvs-scoring-model.md
+  - references/risk-score-model.md
+  - references/reporting-templates.md
+  - references/finding-template-cards.md
+required_tests:
+  dedupe: "Deduplicar achados pela causa-raiz."
+  cvss: "Pontuar cada achado com CVSS 4.0 e justificar a métrica."
+  masvs: "Mapear para MASVS/MASTG e registrar cobertura."
+  evidence: "Anexar PoC (adb/Frida/intent) e passos reproduzíveis."
+  exec: "Produzir resumo executivo com risco e itens 'Needs Dynamic Confirmation'."
