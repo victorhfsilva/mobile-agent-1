@@ -1,0 +1,18 @@
+# Manifesto de foco — rede, TLS, cleartext e certificate pinning
+class: android-network
+aliases: [android-network, network, tls, pinning, cleartext, webview]
+label: "Android — rede, TLS, cleartext e certificate pinning"
+differential: false
+require_control: false
+http_only: false
+must_read:
+  - references/android-manifest-checklist.md
+  - references/hybrid-webview-frameworks.md
+  - references/firebase-security.md
+  - references/rasp-bypass.md
+required_tests:
+  nsc: "Auditar networkSecurityConfig e usesCleartextTraffic."
+  pinning: "Identificar pinning (OkHttp/NSC/TrustKit) e validar bypass em lab."
+  intercept: "Interceptar tráfego e confirmar endpoints/dados expostos."
+  webview: "Testar WebView (JS interfaces, SSL errors, file access)."
+  backend: "Só testar backend se os hosts forem declarados com --allow-host."

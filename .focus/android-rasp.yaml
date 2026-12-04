@@ -1,0 +1,18 @@
+# Manifesto de foco — RASP, anti-Frida, deteccao de root e packers
+class: android-rasp
+label: "Android — RASP, anti-Frida, root/emulador e packers"
+differential: false
+require_control: false
+http_only: false
+must_read:
+  - references/rasp-bypass.md
+  - references/rasp-bypass-workflow.md
+  - references/android-anti-frida-countermeasures.md
+  - references/packer-modern-unpacking.md
+  - references/packing-unpacking.md
+required_tests:
+  detect: "Detectar famílias RASP/packer e registrar cobertura possível."
+  bypass_profiles: "Usar scripts/02-rasp/bypass-profiles.json em vez de duplicar lógica."
+  root_debug: "Validar bypass de root/debug/emulador em lab autorizado."
+  anti_frida: "Validar ocultação de Frida e registrar o que não foi possível."
+  limits: "Documentar controles server-side (Play Integrity/Approov) como NÃO burláveis no cliente."

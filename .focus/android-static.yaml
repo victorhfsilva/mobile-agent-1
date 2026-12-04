@@ -1,0 +1,19 @@
+# Manifesto de foco — análise estática de APK (Android)
+class: android-static
+label: "Android — análise estática (decode, manifest, source-to-sink)"
+differential: false
+require_control: false
+http_only: false
+must_read:
+  - references/audit-modes.md
+  - references/android-manifest-checklist.md
+  - references/static-analysis-patterns.md
+  - references/attack-patterns.md
+  - references/finding-quality-triage.md
+required_tests:
+  decode: "Decodificar o APK (apktool + jadx) e registrar versão/hash."
+  framework: "Detectar framework/packer (APKiD, React Native, Flutter, KMP)."
+  manifest: "Auditar AndroidManifest: debug, backup, cleartext, exported, permissions."
+  secrets: "Buscar segredos/chaves/URLs limitando o grep ao namespace do app."
+  source_to_sink: "Traçar cada suspeita de source até sink antes de reportar."
+  triage: "Separar confirmado de 'Needs Dynamic Confirmation'."

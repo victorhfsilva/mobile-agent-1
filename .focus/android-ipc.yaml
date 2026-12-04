@@ -1,0 +1,18 @@
+# Manifesto de foco — componentes exportados, IPC, deep links e intents
+class: android-ipc
+label: "Android — IPC, componentes exportados, deep links e intents"
+differential: false
+require_control: false
+http_only: false
+must_read:
+  - references/android-manifest-checklist.md
+  - references/intent-injection.md
+  - references/deep-link-exploitation.md
+  - references/pendingintent-security.md
+  - references/drozer-ipc-playbook.md
+required_tests:
+  exported: "Enumerar activity/service/receiver/provider exportados sem permissão."
+  deep_links: "Exercitar deep links (scheme/host/path) e validar autorização."
+  nested_intent: "Testar relay de Intent/Uri/flags de um ponto exportado para interno."
+  pendingintent: "Verificar PendingIntent mutável e privilege escalation."
+  provider: "Testar FileProvider/content provider (path traversal, SQLi, grant flags)."

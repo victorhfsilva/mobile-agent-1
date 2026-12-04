@@ -1,0 +1,17 @@
+# Manifesto de foco — instrumentação dinâmica (Frida/Objection)
+class: android-dynamic
+label: "Android — instrumentação dinâmica (Frida/Objection)"
+differential: false
+require_control: false
+http_only: false
+must_read:
+  - references/dynamic-analysis-setup.md
+  - references/frida-scripts-index.md
+  - references/frida-advanced-patterns.md
+  - references/cheat-sheet-frida-scripts.md
+  - references/android-anti-frida-countermeasures.md
+required_tests:
+  device: "Confirmar device/emulador e versão do frida-server compatível com o core."
+  spawn: "Anexar/spawn com o script correto por objetivo (SSL, root, IPC, crypto)."
+  observability: "Demonstrar hooks/logs reais que confirmem o comportamento."
+  authorized_bypass: "Validar bypass somente em laboratório/tenant autorizado."
