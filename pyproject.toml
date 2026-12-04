@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pentest-agent"
 version = "1.0.0"
-description = "Agente de IA multi-provedor para testes de intrusão autorizados"
+description = "Agente de IA para pentest mobile e engenharia reversa de APKs"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Pentest Agent Contributors" }]
-keywords = ["pentest", "security", "llm", "agent", "bugbounty", "recon"]
+keywords = ["pentest", "mobile", "android", "apk", "reverse-engineering", "security", "llm", "agent"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Security",

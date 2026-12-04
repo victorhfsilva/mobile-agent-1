@@ -1,5 +1,5 @@
 # =============================================================================
-# pentest-agent — configuração de exemplo (copie para pentest-agent.yaml)
+# pentest-agent — configuração de exemplo (pentest mobile / engenharia reversa)
 #
 # Precedência: argumentos de CLI > variáveis PENTEST_AGENT_* > este arquivo >
 # padrões embutidos.
@@ -117,8 +117,8 @@ knowledge:
 # classe entra no prompt e o orçamento é limitado ao da classe.
 #
 #   pentest-agent https://alvo --focus idor
-#   pentest-agent https://alvo --focus xss --no-shell
-#   pentest-agent https://alvo --focus idor --focus-manifest idor.yaml
+#   pentest-agent ./app.apk --focus exported-components --no-shell
+#   pentest-agent ./app.apk --focus hardcoded-secrets --focus-manifest secrets.yaml
 focus: null
 # YAML com required_tests / budget / must_read / require_control da classe.
 # Se omitido, o agente procura ./<classe>.yaml e ./focus/<classe>.yaml.
@@ -149,13 +149,18 @@ request_delay_jitter: 0.15
 cmd_timeout: 300          # timeout por comando de shell
 max_tool_output_chars: 12000
 max_context_chars: 150000 # histórico enviado ao modelo (compactação)
+
+# Extração segura do APK (proteção contra zip bomb)
+max_extract_files: 50000
+max_extract_bytes: 536870912  # 512 MiB
 user_agent: "pentest-agent/1.0 (+authorized-security-testing)"
 content_language: pt-BR   # idioma dos textos gerados pelo agente
 
 # -----------------------------------------------------------------------------
 # Escopo e segurança
 # -----------------------------------------------------------------------------
-# Hosts extras autorizados (aceita *.dominio). O alvo já entra automaticamente.
+# Hosts de backend autorizados (aceita *.dominio). Vazio = sem teste de rede.
+# No modo APK, http_request só fica disponível quando há ao menos um host aqui.
 allowed_hosts: []
 # - api.parceiro.com
 # - "*.staging.exemplo.com"

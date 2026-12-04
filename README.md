@@ -1,9 +1,11 @@
 # pentest-agent
 
-Agente de IA multi-provedor para **testes de intrusão autorizados**. Você passa
-a URL do alvo, ele planeja o teste, executa ferramentas reais (HTTP, shell,
-nmap, nuclei, ffuf…), consulta suas skills e writeups, valida as hipóteses e
-entrega um relatório com evidências.
+Agente de IA multi-provedor para **pentest mobile e engenharia reversa de
+aplicativos Android autorizados**. Você passa o caminho de um **APK**, ele
+planeja a análise, extrai e descompila o artefato, executa ferramentas reais
+(`apktool`, `jadx`, `apkanalyzer`, `strings`, `grep`, shell), consulta suas
+skills e writeups, valida as hipóteses e entrega um relatório com evidências.
+O modo web legado (URL) continua disponível para testar o backend do app.
 
 ```
                  ┌──────────────────────────────────────────────┐
@@ -13,9 +15,11 @@ entrega um relatório com evidências.
                  │        │            deepseek / gemini / ...  │
                  │        ▼                                     │
                  │  laço de raciocínio ──▶ ferramentas           │
-                 │        │                 ├── http_request     │
-                 │        │                 ├── shell            │
-                 │        │                 ├── arquivos         │
+                 │        │                 ├── apk_info         │
+                 │        │                 ├── extract_apk      │
+                 │        │                 ├── apk_search       │
+                 │        │                 ├── shell (jadx...)  │
+                 │        │                 ├── http_request*    │
                  │        │                 └── conhecimento     │
                  │        ▼                                     │
                  │  relatório.md + findings.json + transcript   │
@@ -35,8 +39,11 @@ entrega um relatório com evidências.
   como nmap/nuclei/ffuf) e complementa os achados anteriores sem apagá-los.
 - **Foco por classe**: `--focus idor` testa uma classe por vez, injeta o
   playbook, limita o orçamento e exige a matriz de testes do manifesto.
-- **Controle de escopo**: bloqueia hosts fora do alvo, valida cada
-  redirecionamento e recusa endpoints de metadados de nuvem.
+- **Foco em APK**: inventário do ZIP/manifesto, extração segura, busca de
+  segredos e endpoints, análise de DEX/smali, assets, bibliotecas nativas e
+  componentes exportados.
+- **Rede opt-in**: o backend do app só é testado quando você declara
+  `--allow-host`; hosts fora do escopo e metadados de nuvem são bloqueados.
 - **Evidência obrigatória**: o agente só registra achado com material literal
   (requisição/resposta ou saída de ferramenta); pode conferir a evidência
   contra o transcript e exigir controle + teste.
@@ -50,8 +57,9 @@ entrega um relatório com evidências.
 ## Requisitos
 
 - Python **3.10+** e PyYAML (única dependência obrigatória).
-- Opcional, para o agente render mais: `nmap`, `nuclei`, `ffuf`, `httpx`,
-  `subfinder`, `katana`, `sqlmap`, `arjun`, `whatweb`, `curl`.
+- Opcional, para análise mobile mais profunda: `jadx`, `apktool`,
+  `apkanalyzer`/`aapt2`, `unzip`, `strings`, `grep`, `file`, `xxd`, `python3`.
+- Opcional, para testar o backend do app: `curl`, `nmap`, `nuclei`, `ffuf`.
 - Chave de API do provedor escolhido — ou um modelo local via Ollama/vLLM.
 
 ## Instalação
@@ -75,7 +83,7 @@ O `pip install` cria o comando `pentest-agent` no PATH. O script
 ```bash
 export VERBOO_API_KEY="sua-chave"
 
-./bin/pentest-agent https://app.exemplo.com \
+./bin/pentest-agent ./app.apk \
   --skills-dir ./examples/skills \
   --reports-dir ./examples/writeups
 ```
@@ -84,14 +92,14 @@ Claude:
 
 ```bash
 export ANTHROPIC_API_KEY="sua-chave"
-./bin/pentest-agent https://app.exemplo.com \
+./bin/pentest-agent ./app.apk \
   --provider claude --model claude-sonnet-4-5
 ```
 
 Modelo local compatível com OpenAI (vLLM, LM Studio, llama.cpp, LiteLLM):
 
 ```bash
-./bin/pentest-agent http://127.0.0.1:3000 \
+./bin/pentest-agent ./app.apk \
   --provider openai-like \
   --base-url http://127.0.0.1:8000/v1 \
   --api-key local --model qwen2.5-coder-32b
@@ -100,13 +108,13 @@ Modelo local compatível com OpenAI (vLLM, LM Studio, llama.cpp, LiteLLM):
 Ollama:
 
 ```bash
-./bin/pentest-agent http://127.0.0.1:3000 --provider ollama --model qwen2.5-coder
+./bin/pentest-agent ./app.apk --provider ollama --model qwen2.5-coder
 ```
 
 Antes de gastar tokens, confira o que será enviado:
 
 ```bash
-./bin/pentest-agent https://app.exemplo.com --dry-run --yes
+./bin/pentest-agent ./app.apk --dry-run --yes
 ```
 
 Em execução não interativa (CI, script), confirme a autorização com `--yes`.
@@ -178,7 +186,7 @@ Ou seja: o opencode é só um *fallback*. Se o operador definir a chave em
 qualquer outra fonte, ela vence. Para desligar:
 
 ```bash
-pentest-agent https://alvo --no-opencode-config --yes
+pentest-agent ./app.apk --no-opencode-config --yes
 # ou, no YAML:  opencode_config: off
 # ou:           PENTEST_AGENT_OPENCODE_CONFIG=off
 ```
@@ -219,7 +227,7 @@ providers:
     model: meu-deployment
 ```
 
-Depois: `pentest-agent https://alvo --provider lab-gateway`.
+Depois: `pentest-agent ./app.apk --provider lab-gateway`.
 
 ## Configuração
 
@@ -249,8 +257,8 @@ workspace_dir: ./engajamentos/app-exemplo   # opcional (entrada + saída)
 ```
 
 ```bash
-pentest-agent https://alvo --skills-dir ./skills --reports-dir ./writeups
-pentest-agent https://alvo --workspace-dir ./engajamentos/app-exemplo
+pentest-agent ./app.apk --skills-dir ./skills --reports-dir ./writeups
+pentest-agent ./app.apk --workspace-dir ./engajamentos/app
 ```
 
 Variáveis de ambiente mais usadas:
@@ -288,7 +296,8 @@ Para testar áreas autenticadas, envie headers padrão (aplicados a toda
 requisição do agente):
 
 ```bash
-pentest-agent https://alvo \
+pentest-agent ./app.apk \
+  --allow-host api.exemplo.com \
   --header "Authorization: Bearer $TOKEN" \
   --header "X-Tenant: 42"
 ```
@@ -337,7 +346,7 @@ de **entrada e saída** do engajamento:
   Cada execução também é registrada em `runs.jsonl` (append-only).
 
 ```bash
-pentest-agent https://app.exemplo.com --workspace-dir ./engajamentos/app-exemplo
+pentest-agent ./app.apk --workspace-dir ./engajamentos/app
 ```
 
 ```yaml
@@ -375,9 +384,9 @@ Como funciona:
 Seleção de skills (glob/nome/tag), útil para isolar uma classe:
 
 ```bash
-pentest-agent https://alvo --skills-dir ./skills --skills-include idor
-pentest-agent https://alvo --skills-dir ./skills --skills-exclude recon
-pentest-agent https://alvo --skills-dir ./skills --skills-tags idor,bola
+pentest-agent ./app.apk --skills-dir ./skills --skills-include hardcoded-secrets
+pentest-agent ./app.apk --skills-dir ./skills --skills-exclude recon
+pentest-agent ./app.apk --skills-dir ./skills --skills-tags apk,secrets
 ```
 
 Exemplos prontos em [`examples/skills`](examples/skills) e
@@ -390,15 +399,15 @@ mandando o modelo “considerar todas as classes”. O `--focus` transforma isso
 instrução de primeira classe.
 
 ```bash
-# Só IDOR, com matriz de testes obrigatórios
-pentest-agent https://alvo \
+# Só segredos hardcoded, com validação e playbook da classe
+pentest-agent ./app.apk \
   --skills-dir ./skills \
-  --focus idor \
-  --focus-manifest examples/focus/idor.yaml \
+  --focus hardcoded-secrets \
+  --focus-manifest examples/focus/hardcoded-secrets.yaml \
   --validation-pass
 
-# Só XSS, sem shell (classe puramente HTTP)
-pentest-agent https://alvo --skills-dir ./skills --focus xss --no-shell
+# Só componentes exportados (análise estática, sem rede)
+pentest-agent ./app.apk --skills-dir ./skills --focus exported-components
 ```
 
 O que o foco faz:
@@ -440,8 +449,11 @@ limite atingido.
 
 | Ferramenta | Para quê |
 | --- | --- |
-| `http_request` | requisições HTTP precisas, com evidência de status/headers/corpo |
-| `shell` | nmap, nuclei, ffuf, sqlmap, curl, scripts próprios |
+| `apk_info` | inventário do APK: manifesto, DEX, ABIs, assets, assinatura |
+| `extract_apk` | extração segura do ZIP para `apk_extracted/` |
+| `apk_search` | busca de segredos/URLs/chaves no APK ou na árvore extraída |
+| `shell` | jadx, apktool, apkanalyzer, aapt2, strings, grep, unzip, scripts |
+| `http_request` | backend do app (somente com `--allow-host`) |
 | `read_file` / `write_file` / `list_dir` | organizar payloads, wordlists e saídas |
 | `search_knowledge` / `read_knowledge` | consultar skills e writeups |
 | `record_finding` | registrar achado com evidência, controle, impacto e correção |
@@ -458,14 +470,16 @@ automática do histórico).
 O agente roda com as suas permissões; os guardrails são para evitar acidentes,
 não para substituir autorização.
 
-- **Escopo padrão**: host do alvo + subdomínios do domínio registrável +
-  `--allow-host` (aceita `*.dominio`). Qualquer outro host é recusado.
+- **Escopo APK**: o alvo é um arquivo local; comandos de análise são locais.
+  Testes de rede só são liberados para hosts declarados em `--allow-host`
+  (aceita `*.dominio`). Sem `--allow-host`, `http_request` fica indisponível.
 - **Redirecionamentos**: cada salto é validado; um `302` para fora do escopo é
   bloqueado.
 - **Metadados de nuvem**: `169.254.169.254`, `metadata.google.internal` e
   similares são bloqueados, salvo se forem o alvo explícito ou houver
   `--allow-metadata`.
-- **Shell**: o comando é recusado se citar host fora do escopo; padrões
+- **Shell**: comandos locais (jadx, apktool, strings, grep) são permitidos;
+  comandos remotos são recusados sem `--allow-host`. Padrões
   destrutivos no host do operador (`rm -rf /`, `mkfs`, `dd of=/dev/sdX`,
   `shutdown`…) são bloqueados por padrão; variáveis de ambiente com cara de
   segredo (`*_API_KEY`, `*_TOKEN`, `AWS_*`, `PENTEST_AGENT_*`) são removidas do
@@ -580,7 +594,8 @@ pentest-agent/
 ├── pentest_agent/
 │   ├── cli.py                 # CLI (run, providers, models, config…)
 │   ├── config.py              # YAML + env + CLI, validação
-│   ├── scope.py               # alvo, escopo, checagem de comandos
+│   ├── mobile.py              # alvo APK, hash e escopo mobile
+│   ├── scope.py               # modo web legado: alvo, escopo, comandos
 │   ├── types.py               # tipos neutros de mensagem/tool call
 │   ├── errors.py
 │   ├── providers/

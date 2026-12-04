@@ -1,0 +1,18 @@
+# Foco: componentes Android exportados
+class: exported-components
+differential: false
+http_only: false
+budget:
+  max_tool_calls: 70
+  max_http_requests: 40
+required_tests:
+  - id: inventario-manifesto
+    description: decodificar AndroidManifest.xml
+  - id: enumerar-exported
+    description: listar activities/services/receivers/providers exportados
+  - id: validar-protecao
+    description: verificar permissões, caller validation e validação de parâmetros
+  - id: deep-links
+    description: mapear intent filters, schemes, hosts e paths
+must_read:
+  - 01-mobile-manifest-components.md
