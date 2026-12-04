@@ -459,11 +459,63 @@ limite atingido.
 | `record_finding` | registrar achado com evidência, controle, impacto e correção |
 | `record_coverage` | registrar o resultado de cada teste (vulnerável/seguro/inconclusivo) |
 | `finish` | encerrar e gerar o relatório |
+| `rea_*` | ferramentas MCP do REA (descompilação, classes, recursos, Flutter, binários) |
 
 Limites (todos configuráveis): ciclos de raciocínio, chamadas de ferramenta,
 requisições HTTP, tempo total, timeout por comando, tamanho de saída por
 ferramenta e tamanho do contexto enviado ao modelo (com compactação
 automática do histórico).
+
+## Integração com o REA (MCP)
+
+O agente fala [MCP](https://modelcontextprotocol.io) com servidores locais. O
+preset embutido integra o [REA](https://github.com/morluto/rea), que expõe
+análise de APK/DEX via JADX, recursos com Apktool, classes e métodos, Flutter
+AOT, ADB e binários nativos.
+
+Requisitos: Node.js compatível com o REA (`>=22.23.4`, `>=24.22.1` ou
+`>=26.12.1`). O agente não instala nada; ele inicia o comando configurado.
+
+```bash
+# habilita o REA com as famílias de pentest mobile
+pentest-agent ./app.apk --mcp rea --yes
+
+# restringe ainda mais o catálogo (menos schemas no contexto)
+pentest-agent ./app.apk --mcp rea \
+  --mcp-families android,apktool,session \
+  --mcp-timeout 900 --yes
+```
+
+As ferramentas ficam disponíveis como `rea_inspect_android_package`,
+`rea_search_android_classes`, `rea_decode_android_resources`, etc. O agente
+escolhe entre as ferramentas nativas (`apk_info`, `extract_apk`, `apk_search`,
+`shell`) e as do REA conforme a profundidade necessária.
+
+Configuração (`pentest-agent.yaml`):
+
+```yaml
+mcp_servers:
+  rea:
+    command: npx
+    args: ["-y", "rea-agents@7.0.0", "mcp"]
+    env:
+      REA_MCP_TOOL_FAMILIES: android,adb,apktool,flutter,session,application
+    enabled: true          # ou use --mcp rea
+    required: false        # true = aborta se o servidor não subir
+    timeout: 600           # timeout por chamada
+    include: []            # globs de ferramentas a expor
+    exclude: []            # globs a ocultar
+```
+
+Observações:
+
+- Se o servidor não subir (Node ausente, versão incompatível, `npx` sem rede),
+  o agente registra um aviso e continua com as ferramentas nativas; use
+  `required: true` para tornar a falha fatal.
+- O catálogo do REA é grande. `REA_MCP_TOOL_FAMILIES` e `include`/`exclude`
+  mantêm o contexto enxuto.
+- Segredos do ambiente do operador não são repassados ao servidor; apenas o
+  bloco `env` declarado para ele.
 
 ## Escopo e segurança
 
@@ -595,6 +647,7 @@ pentest-agent/
 │   ├── cli.py                 # CLI (run, providers, models, config…)
 │   ├── config.py              # YAML + env + CLI, validação
 │   ├── mobile.py              # alvo APK, hash e escopo mobile
+│   ├── mcp.py                 # cliente MCP stdio (REA) e registro de ferramentas
 │   ├── scope.py               # modo web legado: alvo, escopo, comandos
 │   ├── types.py               # tipos neutros de mensagem/tool call
 │   ├── errors.py

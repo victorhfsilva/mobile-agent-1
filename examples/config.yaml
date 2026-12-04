@@ -85,6 +85,25 @@ providers:
     model: meu-deployment
 
 # -----------------------------------------------------------------------------
+# Servidores MCP (REA)
+# -----------------------------------------------------------------------------
+# Integra o REA (https://github.com/morluto/rea) via MCP stdio. Requer Node.js
+# compatível (>=22.23.4, >=24.22.1 ou >=26.12.1). Habilite com --mcp rea.
+mcp_servers:
+  rea:
+    command: npx
+    args: ["-y", "rea-agents@7.0.0", "mcp"]
+    env:
+      # Restringe o catálogo ao fluxo mobile (menos schemas no contexto).
+      REA_MCP_TOOL_FAMILIES: android,adb,apktool,flutter,session,application
+    enabled: false
+    required: false
+    timeout: 600
+    startup_timeout: 90
+    include: []     # ex.: ["inspect_android_*", "decode_android_resources"]
+    exclude: []     # ex.: ["*_browser_*"]
+
+# -----------------------------------------------------------------------------
 # Conhecimento
 # -----------------------------------------------------------------------------
 # Skills: metodologias, checklists, playbooks (Markdown/TXT/YAML).
