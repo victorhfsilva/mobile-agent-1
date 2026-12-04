@@ -19,7 +19,7 @@ def test_defaults_sem_arquivo(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     cfg = load_config(env={})
     assert cfg.get("provider") == DEFAULTS["provider"]
-    assert cfg.get("max_iterations") == 40
+    assert cfg.get("max_iterations") == 160
     assert cfg.path is None
 
 
