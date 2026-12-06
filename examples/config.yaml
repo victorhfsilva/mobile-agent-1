@@ -158,7 +158,7 @@ validation_max_findings: 30
 # Execução
 # -----------------------------------------------------------------------------
 output_dir: ./runs
-max_iterations: 40        # ciclos de raciocínio (chamadas ao LLM)
+max_iterations: 160       # ciclos de raciocínio (chamadas ao LLM)
 max_tool_calls: 120       # total de ferramentas executadas
 max_runtime_minutes: 90
 max_http_requests: 300

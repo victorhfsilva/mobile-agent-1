@@ -187,3 +187,10 @@ def test_sem_argumentos_mostra_ajuda(capsys):
     code = main([])
     assert code == 2
     assert "usage" in capsys.readouterr().err.lower()
+
+
+def test_max_iterations_via_cli(tmp_path, monkeypatch, capsys):
+    _isolate(monkeypatch, tmp_path)
+    code = main(["https://app.exemplo.com", "--dry-run", "--yes", "--max-iterations", "250"])
+    assert code == 0
+    assert "max_iterations: 250" in capsys.readouterr().out

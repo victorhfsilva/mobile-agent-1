@@ -614,7 +614,8 @@ Opções principais do `run`:
 | `--no-enforce-coverage` | permitir `finish` com testes obrigatórios em aberto |
 | `--output-dir` | onde gravar os runs |
 | `--header` | header HTTP padrão (repetível) |
-| `--max-iterations`, `--max-tool-calls`, `--max-runtime` | limites |
+| `--max-iterations` | ciclos de raciocínio (padrão 160) |
+| `--max-tool-calls`, `--max-runtime` | limites |
 | `--max-http-requests`, `--cmd-timeout` | limites |
 | `--allow-host` | host extra autorizado (repetível) |
 | `--allow-out-of-scope`, `--allow-metadata` | relaxam o escopo |
